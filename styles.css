@@ -396,17 +396,25 @@ strong {
 }
 
 /* ==========================================================================
-   2. DORES (DESIGN COMPACTO & HARMÔNICO)
+   2. DORES (3 CARDS EM GRADE HORIZONTAL DE 3 COLUNAS NO DESKTOP)
    ========================================================================== */
-.pains-stack {
-  max-width: 780px;
+.pains-grid {
+  max-width: 1080px;
   margin-inline: auto;
   display: grid;
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 860px) {
+  .pains-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
 }
 
 .pain-row {
-  padding: 20px 22px;
+  padding: 24px 20px;
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border-cyan);
@@ -414,12 +422,14 @@ strong {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 12px;
   box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .pain-row:hover {
   border-color: var(--border-cyan-strong);
+  transform: translateY(-2px);
 }
 
 .pain-icon-badge {
@@ -552,49 +562,6 @@ strong {
   border: 1px solid var(--border-cyan);
   padding: 3px 9px;
   border-radius: 5px;
-}
-
-.premium-tools-strip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 10px;
-  padding: 22px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(245, 158, 11, 0.12) 100%);
-  border: 1px solid var(--border-cyan-strong);
-  margin-bottom: 38px;
-}
-
-.strip-icon {
-  color: var(--cyan);
-  display: grid;
-  place-items: center;
-}
-
-.strip-text strong {
-  display: block;
-  font-family: var(--font-display);
-  color: var(--amber);
-  margin-bottom: 4px;
-}
-
-.strip-text span {
-  font-size: 0.93rem;
-  color: var(--text-secondary);
-}
-
-.strip-link {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--cyan);
-}
-
-.strip-link:hover {
-  text-decoration: underline;
 }
 
 /* Interactive Ficha Preview Box */
@@ -1183,25 +1150,43 @@ strong {
 }
 
 /* ==========================================================================
-   8. GARANTIA (FLUTUANDO NO FUNDO LIMPO)
+   8. GARANTIA (LAYOUT HORIZONTAL PREMIUM, SELO DOURADO 7 DIAS)
    ========================================================================== */
-.guarantee-open {
+.guarantee-layout {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 14px;
-  max-width: 680px;
+  gap: 24px;
+  max-width: 780px;
   margin-inline: auto;
 }
 
-.guarantee-seal {
-  margin-bottom: 4px;
+.guarantee-seal-wrap {
+  flex-shrink: 0;
 }
 
-.guarantee-open h2 {
+.guarantee-seal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, transparent 72%);
+  box-shadow: 0 0 36px rgba(245, 158, 11, 0.24);
+}
+
+.guarantee-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.guarantee-copy h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.18;
   margin: 0;
   color: var(--text-primary);
 }
@@ -1211,6 +1196,20 @@ strong {
   color: var(--text-secondary);
   font-size: clamp(0.96rem, 1.8vw, 1.04rem);
   max-width: 58ch;
+}
+
+@media (min-width: 720px) {
+  .guarantee-layout {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    text-align: left;
+    gap: 36px;
+  }
+
+  .guarantee-copy {
+    align-items: flex-start;
+  }
 }
 
 /* ==========================================================================

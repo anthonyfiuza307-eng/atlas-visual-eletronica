@@ -61,14 +61,13 @@
     <section class="section section-alt" id="dores">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow eyebrow-warn">DIAGNÓSTICO DE BANCADA</span>
           <h2>O que realmente está comendo o lucro do seu serviço hoje</h2>
           <p class="section-lead">
             Cada retrabalho, peça queimada por pinagem errada ou minuto perdido caçando tabela na internet custa dinheiro e atrasa a sua fila de aparelhos.
           </p>
         </div>
 
-        <div class="pains-stack">
+        <div class="pains-grid">
           <article class="pain-row">
             <div class="pain-icon-badge" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -104,32 +103,6 @@
               <h3>Perder 40 minutos abrindo abas no Google para uma dúvida simples</h3>
               <p>
                 No meio da bancada cheia, você trava procurando código SMD, leitura de resistor ou teste de regulador em sites cheios de enrolação.
-              </p>
-            </div>
-          </article>
-
-          <article class="pain-row">
-            <div class="pain-icon-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
-            </div>
-            <div class="pain-body">
-              <span class="pain-code">ERRO #04 · TENTATIVA E ERRO</span>
-              <h3>Ficar na dúvida se o defeito é na fonte, no regulador ou em curto na linha</h3>
-              <p>
-                Sem um roteiro visual claro de medição, o diagnóstico vira tentativa e erro — e cada peça trocada à toa come o seu lucro.
-              </p>
-            </div>
-          </article>
-
-          <article class="pain-row">
-            <div class="pain-icon-badge" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.9"/></svg>
-            </div>
-            <div class="pain-body">
-              <span class="pain-code">ERRO #05 · EXCESSO DE TEORIA</span>
-              <h3>Apostilas teóricas gigantes que não servem na hora do aperto</h3>
-              <p>
-                Você não precisa de 300 páginas de história da eletrônica; você precisa bater o olho em uma ficha e saber onde colocar a ponta do multímetro.
               </p>
             </div>
           </article>
@@ -212,18 +185,6 @@
               <span>Roteiro Lógico</span>
             </div>
           </article>
-        </div>
-
-        <!-- Premium Tools Highlight Strip -->
-        <div class="premium-tools-strip">
-          <div class="strip-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="strip-text">
-            <strong>3 Ferramentas Bônus de Bancada (Inclusas no Plano Completo):</strong>
-            <span>Tabela de Equivalência Rápida, Checklist Anti-Retorno Pré-Entrega e Guia de Leitura Expressa de Datasheets.</span>
-          </div>
-          <a href="#bonus" class="strip-link">Ver detalhes dos bônus →</a>
         </div>
 
         <!-- Interactive Visual Ficha Previewer -->
@@ -695,20 +656,46 @@
     <!-- ==================== 8. GARANTIA ==================== -->
     <section class="section section-alt" id="garantia">
       <div class="container">
-        <div class="guarantee-open">
-          <div class="guarantee-seal" aria-hidden="true">
-            <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
-              <circle cx="40" cy="40" r="36" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
-              <path d="M40 12l20 8v16c0 14-8.5 25.5-20 30-11.5-4.5-20-16-20-30V20l20-8z" fill="#16213E" stroke="#F59E0B" stroke-width="2.2"/>
-              <text x="40" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">7</text>
-              <text x="40" y="54" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">DIAS</text>
-            </svg>
+        <div class="guarantee-layout">
+          <div class="guarantee-seal-wrap" aria-hidden="true">
+            <div class="guarantee-seal-badge">
+              <svg width="136" height="136" viewBox="0 0 140 140" fill="none">
+                <defs>
+                  <linearGradient id="goldRing" x1="15" y1="15" x2="125" y2="125" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FDE047" />
+                    <stop offset="50%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#B45309" />
+                  </linearGradient>
+                  <linearGradient id="shieldFace" x1="70" y1="22" x2="70" y2="118" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1E293B" />
+                    <stop offset="100%" stop-color="#0B132B" />
+                  </linearGradient>
+                </defs>
+                <!-- Anel externo pontilhado e círculo metálico -->
+                <circle cx="70" cy="70" r="65" stroke="url(#goldRing)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.7" />
+                <circle cx="70" cy="70" r="58" fill="#0F172A" stroke="url(#goldRing)" stroke-width="2.5" />
+                <!-- Ramos de louro esquerdo e direito -->
+                <path d="M26 86c-6-10-6-26 2-36M29 92c-3-4-5-9-5-14M25 74c0-5 2-10 5-14M27 58c2-4 5-8 9-10" stroke="url(#goldRing)" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M114 86c6-10 6-26-2-36M111 92c3-4 5-9 5-14M115 74c0-5-2-10-5-14M113 58c-2-4-5-8-9-10" stroke="url(#goldRing)" stroke-width="2.2" stroke-linecap="round" />
+                <!-- Escudo de proteção central -->
+                <path d="M70 25l28 10v24c0 20-12 36-28 43-16-7-28-23-28-43V35l28-10z" fill="url(#shieldFace)" stroke="url(#goldRing)" stroke-width="2.4" />
+                <!-- Número 7 grande e marcante -->
+                <text x="70" y="70" text-anchor="middle" fill="url(#goldRing)" font-family="Space Grotesk, sans-serif" font-size="40" font-weight="700">7</text>
+                <text x="70" y="88" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="2">DIAS</text>
+                <!-- Faixa inferior -->
+                <rect x="33" y="99" width="74" height="16" rx="8" fill="url(#goldRing)" />
+                <text x="70" y="110" text-anchor="middle" fill="#0B132B" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="800" letter-spacing="0.6">RISCO ZERO</text>
+              </svg>
+            </div>
           </div>
-          <span class="eyebrow eyebrow-gold">GARANTIA INCONDICIONAL</span>
-          <h2>Risco Zero por 7 Dias</h2>
-          <p class="guarantee-text">
-            Acesse o Atlas Visual, abra as 160 fichas no seu celular e teste na sua bancada. Se você achar que o material não facilita o seu dia a dia ou não vale cada centavo, basta enviar um único e-mail dentro de 7 dias e devolvemos 100% do seu dinheiro sem perguntas.
-          </p>
+
+          <div class="guarantee-copy">
+            <span class="eyebrow eyebrow-gold">GARANTIA INCONDICIONAL</span>
+            <h2>Risco Zero por 7 Dias</h2>
+            <p class="guarantee-text">
+              Acesse o Atlas Visual, abra as 160 fichas no seu celular e teste na sua bancada. Se você achar que o material não facilita o seu dia a dia ou não vale cada centavo, basta enviar um único e-mail dentro de 7 dias e devolvemos 100% do seu dinheiro sem perguntas.
+            </p>
+          </div>
         </div>
       </div>
     </section>
