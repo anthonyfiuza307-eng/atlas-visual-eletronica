@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Visual do Técnico em Eletrônica — 160 Fichas Técnicas de Bancada</title>
+  <meta name="description" content="Pare de perder dinheiro com aparelho voltando para a bancada. Tenha 160 fichas visuais organizadas por etapa de bancada para consultar enquanto o aparelho ainda está aberto na sua frente." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Grade Técnica Sutil de Bancada -->
+  <div class="pcb-backdrop" aria-hidden="true"></div>
+
+  <!-- Barra Fixa de Escassez (Fuso de Brasília - America/Sao_Paulo) -->
+  <div class="scarcity-bar" id="topo" role="region" aria-label="Oferta por tempo limitado">
+    <div class="container scarcity-inner">
+      <p class="scarcity-text">
+        ⏱️ Último dia para garantir <span class="scarcity-timer" id="brasilia-countdown">--:--:--</span>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==================== 1. HERO (PRIMEIRA DOBRA VISÍVEL IMEDIATAMENTE) ==================== -->
+    <section class="hero" id="hero">
+      <div class="container hero-centered">
+        <h1 class="hero-headline">
+          Pare de <span class="hero-highlight">perder dinheiro</span> com aparelho <span class="hero-highlight">voltando para a bancada</span>
+        </h1>
+
+        <p class="hero-subheadline">
+          Tenha 160 fichas visuais organizadas por etapa de bancada para consultar enquanto o aparelho ainda está aberto na sua frente.
+        </p>
+
+        <div class="hero-actions">
+          <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="btn btn-xl btn-cta direct-checkout-link">
+            <span>QUERO ACESSAR AS 160 FICHAS AGORA</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-mockup">
+          <img
+            id="hero-mockup-img"
+            src="./assets/hero-mockup.jpg"
+            alt="Atlas Visual do Técnico em Eletrônica: caderno técnico com 160 fichas visuais, tablet com fluxograma de diagnóstico, celular com código de resistores e 3 ferramentas bônus"
+            width="819"
+            height="1024"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. DORES ==================== -->
+    <section class="section section-alt" id="dores">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-warn">DIAGNÓSTICO DE BANCADA</span>
+          <h2>O que realmente está comendo o lucro do seu serviço hoje</h2>
+          <p class="section-lead">
+            Cada retrabalho, peça queimada por pinagem errada ou minuto perdido caçando tabela na internet custa dinheiro e atrasa a sua fila de aparelhos.
+          </p>
+        </div>
+
+        <div class="pains-stack">
+          <article class="pain-row">
+            <div class="pain-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke="currentColor" stroke-width="1.9"/><line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <div class="pain-body">
+              <span class="pain-code">ERRO #01 · RETORNO DE GARANTIA</span>
+              <h3>Trocar capacitor pelo mesmo microfarad e ver o aparelho voltar 3 dias depois</h3>
+              <p>
+                Você compra a peça, solda, entrega funcionando e na mesma semana o cliente volta pedindo garantia porque tensão, tecnologia ou perdas não batiam.
+              </p>
+            </div>
+          </article>
+
+          <article class="pain-row">
+            <div class="pain-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="pain-body">
+              <span class="pain-code">ERRO #02 · PINAGEM INVERTIDA</span>
+              <h3>Três pernas, mesma carcaça — mas pinagem totalmente diferente</h3>
+              <p>
+                Confiar apenas no formato do encapsulamento faz você soldar o componente invertido ou errado e queimar o circuito na primeira ligada.
+              </p>
+            </div>
+          </article>
+
+          <article class="pain-row">
+            <div class="pain-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><polyline points="12 7 12 12 15.5 14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <div class="pain-body">
+              <span class="pain-code">ERRO #03 · TEMPO PERDIDO</span>
+              <h3>Perder 40 minutos abrindo abas no Google para uma dúvida simples</h3>
+              <p>
+                No meio da bancada cheia, você trava procurando código SMD, leitura de resistor ou teste de regulador em sites cheios de enrolação.
+              </p>
+            </div>
+          </article>
+
+          <article class="pain-row">
+            <div class="pain-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </div>
+            <div class="pain-body">
+              <span class="pain-code">ERRO #04 · TENTATIVA E ERRO</span>
+              <h3>Ficar na dúvida se o defeito é na fonte, no regulador ou em curto na linha</h3>
+              <p>
+                Sem um roteiro visual claro de medição, o diagnóstico vira tentativa e erro — e cada peça trocada à toa come o seu lucro.
+              </p>
+            </div>
+          </article>
+
+          <article class="pain-row">
+            <div class="pain-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.9"/></svg>
+            </div>
+            <div class="pain-body">
+              <span class="pain-code">ERRO #05 · EXCESSO DE TEORIA</span>
+              <h3>Apostilas teóricas gigantes que não servem na hora do aperto</h3>
+              <p>
+                Você não precisa de 300 páginas de história da eletrônica; você precisa bater o olho em uma ficha e saber onde colocar a ponta do multímetro.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. O QUE VOCÊ VAI RECEBER + AMOSTRA INTERATIVA ==================== -->
+    <section class="section" id="conteudo">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">O QUE VOCÊ VAI RECEBER</span>
+          <h2>Atlas Visual do Técnico em Eletrônica (160 Fichas Técnicas)</h2>
+          <p class="section-lead">
+            O acervo completo organizado em 12 módulos práticos para consulta rápida no celular, tablet ou computador.
+          </p>
+        </div>
+
+        <div class="modules-grid">
+          <article class="module-card">
+            <div class="module-top">
+              <span class="module-badge">MÓDULOS 1 A 3</span>
+              <span class="module-count">40 Fichas</span>
+            </div>
+            <h3>Fundamentos, Leitura e Famílias de Componentes</h3>
+            <p>
+              Identificação visual imediata de resistores, capacitores, indutores, diodos, transistores e códigos SMD/PTH sem confusão.
+            </p>
+            <div class="module-tags">
+              <span>Códigos SMD</span>
+              <span>Pinagens</span>
+              <span>Tolerância &amp; ESR</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <span class="module-badge">MÓDULOS 4 A 6</span>
+              <span class="module-count">40 Fichas</span>
+            </div>
+            <h3>Instrumentação e Medições na Prática</h3>
+            <p>
+              Como usar o multímetro com precisão em tensão, corrente, resistência, continuidade e testes a frio/a quente na placa.
+            </p>
+            <div class="module-tags">
+              <span>Multímetro</span>
+              <span>Teste a Frio</span>
+              <span>Teste a Quente</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <span class="module-badge">MÓDULOS 7 A 9</span>
+              <span class="module-count">40 Fichas</span>
+            </div>
+            <h3>Fontes de Alimentação, Reguladores e Circuitos</h3>
+            <p>
+              Arquitetura de fontes lineares e chaveadas, linhas de tensão, reguladores e pontos críticos de falha.
+            </p>
+            <div class="module-tags">
+              <span>Fontes Chaveadas</span>
+              <span>Reguladores</span>
+              <span>Linhas DC</span>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <div class="module-top">
+              <span class="module-badge">MÓDULOS 10 A 12</span>
+              <span class="module-count">40 Fichas</span>
+            </div>
+            <h3>Placas, Soldas, Conectores e Diagnóstico de Falhas</h3>
+            <p>
+              Inspeção visual profissional, padrões de solda, interfaces e roteiro lógico para matar defeitos sem retorno.
+            </p>
+            <div class="module-tags">
+              <span>Solda &amp; Trilhas</span>
+              <span>Conectores</span>
+              <span>Roteiro Lógico</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Premium Tools Highlight Strip -->
+        <div class="premium-tools-strip">
+          <div class="strip-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="strip-text">
+            <strong>3 Ferramentas Bônus de Bancada (Inclusas no Plano Completo):</strong>
+            <span>Tabela de Equivalência Rápida, Checklist Anti-Retorno Pré-Entrega e Guia de Leitura Expressa de Datasheets.</span>
+          </div>
+          <a href="#bonus" class="strip-link">Ver detalhes dos bônus →</a>
+        </div>
+
+        <!-- Interactive Visual Ficha Previewer -->
+        <div class="ficha-preview-box" id="amostra">
+          <div class="preview-header">
+            <div class="preview-title-wrap">
+              <span class="mono-tag">PREVIEW INTERATIVO · FORMATO REAL DE CONSULTA</span>
+              <h3>Veja na prática como cada ficha resolve sua dúvida em segundos</h3>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="Exemplos de fichas visuais">
+              <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="pinagem">
+                Ficha #018 · Pinagem TO-220
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="capacitor">
+                Ficha #054 · Troca de Capacitor
+              </button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="medicao">
+                Ficha #112 · Roteiro de Fonte
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <!-- Panel 1: Pinagem -->
+            <div class="preview-panel is-active" data-panel="pinagem" role="tabpanel">
+              <div class="sheet-diagram">
+                <svg viewBox="0 0 420 236" class="tech-svg" role="img" aria-label="Diagrama comparativo de pinagem TO-220 entre MOSFET, Transistor NPN e Regulador 78XX">
+                  <rect x="4" y="4" width="412" height="228" rx="10" fill="#0B132B" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5"/>
+                  <text x="210" y="28" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">MESMA CARCAÇA TO-220 — PINAGEM DIFERENTE</text>
+                  <!-- Component 1: MOSFET -->
+                  <g transform="translate(26, 46)">
+                    <rect x="18" y="0" width="54" height="16" rx="2" fill="#1E293B"/>
+                    <circle cx="45" cy="8" r="4" fill="#0B132B"/>
+                    <rect x="14" y="16" width="62" height="44" rx="3" fill="#16213E" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <text x="45" y="42" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MOSFET</text>
+                    <line x1="25" y1="60" x2="25" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="45" y1="60" x2="45" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="65" y1="60" x2="65" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <text x="25" y="110" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">G</text>
+                    <text x="45" y="110" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">D</text>
+                    <text x="65" y="110" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">S</text>
+                    <text x="45" y="130" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">Ex: IRF540N</text>
+                  </g>
+                  <!-- Component 2: 7805 -->
+                  <g transform="translate(165, 46)">
+                    <rect x="18" y="0" width="54" height="16" rx="2" fill="#1E293B"/>
+                    <circle cx="45" cy="8" r="4" fill="#0B132B"/>
+                    <rect x="14" y="16" width="62" height="44" rx="3" fill="#16213E" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <text x="45" y="42" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">78XX</text>
+                    <line x1="25" y1="60" x2="25" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="45" y1="60" x2="45" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="65" y1="60" x2="65" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <text x="25" y="110" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">IN</text>
+                    <text x="45" y="110" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">GND</text>
+                    <text x="65" y="110" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">OUT</text>
+                    <text x="45" y="130" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="10">Reg. Positivo</text>
+                  </g>
+                  <!-- Component 3: 7905 / BJT -->
+                  <g transform="translate(304, 46)">
+                    <rect x="18" y="0" width="54" height="16" rx="2" fill="#1E293B"/>
+                    <circle cx="45" cy="8" r="4" fill="#0B132B"/>
+                    <rect x="14" y="16" width="62" height="44" rx="3" fill="#231624" stroke="#F59E0B" stroke-width="1.5"/>
+                    <text x="45" y="42" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">79XX</text>
+                    <line x1="25" y1="60" x2="25" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="45" y1="60" x2="45" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <line x1="65" y1="60" x2="65" y2="92" stroke="#CBD5E1" stroke-width="4"/>
+                    <text x="25" y="110" text-anchor="middle" fill="#F87171" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">GND</text>
+                    <text x="45" y="110" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">IN</text>
+                    <text x="65" y="110" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">OUT</text>
+                    <text x="45" y="130" text-anchor="middle" fill="#F59E0B" font-family="Inter, sans-serif" font-size="10">Pino 1 ≠ 78XX!</text>
+                  </g>
+                  <rect x="20" y="192" width="380" height="28" rx="5" fill="#16213E" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1"/>
+                  <text x="210" y="210" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5">ALERTA: Carcaça metálica ligada ao Pino 2 (salvo isolada)</text>
+                </svg>
+              </div>
+              <div class="sheet-notes">
+                <span class="module-badge">MÓDULO 2 · IDENTIFICAÇÃO</span>
+                <h4>Conferência Visual Antes de Soldar</h4>
+                <ul>
+                  <li>Identifique em 3 segundos a posição de Gate/Base, Dreno/Coletor e Source/Emissor.</li>
+                  <li>Evite ligar regulador negativo (79XX) na pinagem do positivo (78XX) e queimar a trilha.</li>
+                  <li>Guia de teste rápido na escala de diodo direto no multímetro antes de energizar.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 2: Capacitor -->
+            <div class="preview-panel" data-panel="capacitor" role="tabpanel" hidden>
+              <div class="sheet-diagram">
+                <svg viewBox="0 0 420 236" class="tech-svg" role="img" aria-label="Ficha visual de substituição segura de capacitores eletrolíticos: capacitância, tensão, temperatura e ESR">
+                  <rect x="4" y="4" width="412" height="228" rx="10" fill="#0B132B" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5"/>
+                  <text x="210" y="28" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">REGRA DOS 4 PONTOS NA TROCA DE CAPACITOR</text>
+                  <g transform="translate(20, 44)">
+                    <rect width="182" height="76" rx="6" fill="#16213E" stroke="#16A34A" stroke-width="1.2"/>
+                    <text x="91" y="22" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1. CAPACITÂNCIA (µF)</text>
+                    <text x="91" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Manter valor EXATO</text>
+                    <text x="91" y="61" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Ex: 1000µF → 1000µF</text>
+                  </g>
+                  <g transform="translate(218, 44)">
+                    <rect width="182" height="76" rx="6" fill="#16213E" stroke="#38BDF8" stroke-width="1.2"/>
+                    <text x="91" y="22" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">2. TENSÃO (V)</text>
+                    <text x="91" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Igual ou MAIOR (nunca menor)</text>
+                    <text x="91" y="61" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Ex: 16V → 25V OK | 10V ✕</text>
+                  </g>
+                  <g transform="translate(20, 134)">
+                    <rect width="182" height="76" rx="6" fill="#16213E" stroke="#F87171" stroke-width="1.2"/>
+                    <text x="91" y="22" text-anchor="middle" fill="#F87171" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">3. TEMPERATURA</text>
+                    <text x="91" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Fonte chaveada = 105°C</text>
+                    <text x="91" y="61" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">85°C resseca rápido</text>
+                  </g>
+                  <g transform="translate(218, 134)">
+                    <rect width="182" height="76" rx="6" fill="#16213E" stroke="#F59E0B" stroke-width="1.2"/>
+                    <text x="91" y="22" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">4. LOW ESR / RIPPLE</text>
+                    <text x="91" y="43" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Baixa resistência interna</text>
+                    <text x="91" y="61" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Comum aquece no secundário</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="sheet-notes">
+                <span class="module-badge">MÓDULO 3 · SUBSTITUIÇÃO SEGURA</span>
+                <h4>Nunca Mais Troque Só Pelo µF</h4>
+                <ul>
+                  <li>Entenda quando 25V pode substituir 16V sem alterar o comportamento do circuito.</li>
+                  <li>Saiba onde o capacitor comum (85°C) estufa rápido e exige modelo Low-ESR 105°C.</li>
+                  <li>Critérios visuais e de medição para evitar retorno na mesma semana.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Panel 3: Medicao Fonte -->
+            <div class="preview-panel" data-panel="medicao" role="tabpanel" hidden>
+              <div class="sheet-diagram">
+                <svg viewBox="0 0 420 242" class="tech-svg" role="img" aria-label="Fluxo visual de diagnóstico de fonte chaveada: Primário, PWM/Chaveador, Secundário e Feedback">
+                  <defs>
+                    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                    </marker>
+                  </defs>
+                  <rect x="4" y="4" width="412" height="234" rx="10" fill="#0B132B" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5"/>
+                  <text x="210" y="28" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">ROTEIRO VISUAL DE MEDIÇÃO · FONTE MORTA</text>
+                  <g transform="translate(20, 44)">
+                    <rect width="114" height="84" rx="6" fill="#16213E" stroke="#F87171"/>
+                    <text x="57" y="20" text-anchor="middle" fill="#F87171" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">ETAPA 1 · FUSÍVEL</text>
+                    <text x="57" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Aberto?</text>
+                    <text x="57" y="58" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Checar ponte e</text>
+                    <text x="57" y="72" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">MOSFET em curto</text>
+                  </g>
+                  <path d="M137 86h11" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+                  <g transform="translate(153, 44)">
+                    <rect width="114" height="84" rx="6" fill="#16213E" stroke="#38BDF8"/>
+                    <text x="57" y="20" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">ETAPA 2 · DC BUS</text>
+                    <text x="57" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">~170V / ~310V</text>
+                    <text x="57" y="58" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Tensão no cap.</text>
+                    <text x="57" y="72" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">principal + VCC</text>
+                  </g>
+                  <path d="M270 86h11" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow)"/>
+                  <g transform="translate(286, 44)">
+                    <rect width="114" height="84" rx="6" fill="#16213E" stroke="#16A34A"/>
+                    <text x="57" y="20" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">ETAPA 3 · SAÍDA</text>
+                    <text x="57" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="600">Pulsando?</text>
+                    <text x="57" y="58" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">Diodo Schottky /</text>
+                    <text x="57" y="72" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="9.5">TL431 + Opto</text>
+                  </g>
+                  <rect x="20" y="144" width="380" height="76" rx="6" fill="#16213E" stroke="#F59E0B" stroke-opacity="0.6"/>
+                  <text x="210" y="165" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">PONTO CRÍTICO DE SEGURANÇA:</text>
+                  <text x="210" y="185" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">1. Faça o teste a frio antes de plugar na lâmpada série.</text>
+                  <text x="210" y="203" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5">2. Descarregue o capacitor primário antes de tocar na placa.</text>
+                </svg>
+              </div>
+              <div class="sheet-notes">
+                <span class="module-badge">MÓDULO 8 · FONTES E DIAGNÓSTICO</span>
+                <h4>Ordem Lógica Sem Trocar Peça no Chute</h4>
+                <ul>
+                  <li>Sequência exata de pontos para colocar a ponteira preta e vermelha na placa.</li>
+                  <li>Diferencie falha no primário, proteção armada no secundário ou curto na linha de saída.</li>
+                  <li>Evite queimar componentes novos usando o roteiro de teste a frio + lâmpada série.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PARA QUEM É ==================== -->
+    <section class="section section-alt" id="para-quem">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PERFIL DE BANCADA</span>
+          <h2>Para quem este Atlas Visual foi construído</h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Técnicos de bancada e reparadores</h3>
+            <p>
+              Que consertam placas, fontes, eletrodomésticos, áudio, TVs ou eletrônica geral e querem mais velocidade e zero retorno de garantia.
+            </p>
+          </article>
+
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Iniciantes na manutenção</h3>
+            <p>
+              Que já sabem soldar e usar o multímetro, mas ainda travam na hora de identificar componentes e interpretar defeitos na placa.
+            </p>
+          </article>
+
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke="currentColor" stroke-width="2"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h3>Estudantes de eletrônica e automação</h3>
+            <p>
+              Que precisam transformar teoria confusa em referência visual clara e fácil de memorizar.
+            </p>
+          </article>
+
+          <article class="audience-card">
+            <div class="audience-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Hobbystas e makers</h3>
+            <p>
+              Que montam e reparam seus próprios projetos e querem evitar queimar componentes por erro básico de ligação ou polaridade.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROVAS SOCIAIS ==================== -->
+    <section class="section" id="provas">
+      <div class="container">
+        <div class="social-proof-banner">
+          <div class="sp-stars" aria-label="Avaliação positiva de técnicos">★★★★★</div>
+          <h2>+3.800 técnicos e estudantes já utilizam as fichas visuais na bancada todos os dias.</h2>
+          <p>Relatos reais de quem deixou a apostila parada de lado e passou a consultar o Atlas direto ao lado da manta térmica.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="t-meta">
+              <span class="t-avatar" aria-hidden="true">CM</span>
+              <div>
+                <strong>Carlos M.</strong>
+                <span>Técnico em Manutenção</span>
+              </div>
+              <span class="t-verified">✓ Bancada</span>
+            </div>
+            <blockquote>
+              “Eu deixava o celular do lado da manta térmica só para conferir pinagem de transistor e código SMD. Na primeira semana já me salvou de comprar uma placa inteira à toa.”
+            </blockquote>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="t-meta">
+              <span class="t-avatar" aria-hidden="true">RS</span>
+              <div>
+                <strong>Rafael S.</strong>
+                <span>Eletrônica Geral</span>
+              </div>
+              <span class="t-verified">✓ Bancada</span>
+            </div>
+            <blockquote>
+              “Muito melhor que ficar caçando vídeo no YouTube no meio do serviço. Bato o olho na ficha, vejo o teste e já parto para a solda.”
+            </blockquote>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="t-meta">
+              <span class="t-avatar" aria-hidden="true">LA</span>
+              <div>
+                <strong>Lucas A.</strong>
+                <span>Estudante Técnico</span>
+              </div>
+              <span class="t-verified">✓ Verificado</span>
+            </div>
+            <blockquote>
+              “Para quem está começando na bancada, a parte de fontes e diagnóstico de falhas vale 10x o valor cobrado.”
+            </blockquote>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BÔNUS (VALORES INDIVIDUAIS + SOMA R$ 87,70) ==================== -->
+    <section class="section section-alt" id="bonus">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-gold">INCLUSOS NO PLANO COMPLETO</span>
+          <h2>3 Bônus Práticos Para Zerar o Retrabalho</h2>
+          <p class="section-lead">
+            Ferramentas complementares desenhadas para os momentos críticos antes, durante e depois da solda.
+          </p>
+        </div>
+
+        <div class="bonus-grid">
+          <article class="bonus-card">
+            <div class="bonus-top">
+              <span class="bonus-pill">BÔNUS 1</span>
+              <span class="bonus-tag">Incluso no Kit Completo</span>
+            </div>
+            <h3>Tabela Visual de Equivalência e Substituição Segura</h3>
+            <p class="bonus-benefit">
+              Saiba exatamente quando você pode substituir um componente por outro equivalente sem risco de aquecimento ou queima.
+            </p>
+            <p class="bonus-anchor">
+              De <s>R$ 29,90</s> por <span class="bonus-free">GRÁTIS</span> hoje
+            </p>
+          </article>
+
+          <article class="bonus-card">
+            <div class="bonus-top">
+              <span class="bonus-pill">BÔNUS 2</span>
+              <span class="bonus-tag">Incluso no Kit Completo</span>
+            </div>
+            <h3>Checklist Anti-Retorno Pré-Entrega (12 Pontos)</h3>
+            <p class="bonus-benefit">
+              Um passo a passo de 2 minutos para conferir antes de fechar a carcaça e chamar o cliente.
+            </p>
+            <p class="bonus-anchor">
+              De <s>R$ 19,90</s> por <span class="bonus-free">GRÁTIS</span> hoje
+            </p>
+          </article>
+
+          <article class="bonus-card">
+            <div class="bonus-top">
+              <span class="bonus-pill">BÔNUS 3</span>
+              <span class="bonus-tag">Incluso no Kit Completo</span>
+            </div>
+            <h3>Guia Express de Leitura de Datasheets</h3>
+            <p class="bonus-benefit">
+              Aprenda a localizar em 20 segundos apenas os 4 dados que realmente importam em qualquer manual técnico em inglês.
+            </p>
+            <p class="bonus-anchor">
+              De <s>R$ 37,90</s> por <span class="bonus-free">GRÁTIS</span> hoje
+            </p>
+          </article>
+        </div>
+
+        <div class="bonus-math-summary">
+          Valor total dos 3 bônus comprados separadamente: <s>R$ 87,70</s> — Levando o Plano Completo <strong>SOMENTE HOJE</strong>, você leva todos os 3 de <span class="math-free">GRAÇA (R$ 0,00)</span>.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PLANOS ==================== -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">ESCOLHA SEU ACESSO</span>
+          <h2>Quanto custa evitar o próximo aparelho voltando para a bancada?</h2>
+          <p class="section-lead">
+            Menos que o preço de um único componente queimado ou de uma ida extra do cliente pedindo garantia.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- CARD 1: PLANO BÁSICO -->
+          <article class="plan-card plan-basic">
+            <div class="plan-head">
+              <span class="plan-tier">PLANO BÁSICO — ACESSO ESSENCIAL</span>
+              <div class="plan-price-row">
+                <div class="plan-price">
+                  <span class="currency">R$</span>
+                  <span class="amount">10,90</span>
+                </div>
+                <span class="plan-cycle">Pagamento único — acesso por apenas 1 mês</span>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span>Acesso digital ao Atlas Visual do Técnico em Eletrônica</span>
+              </li>
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span><strong>70 Fichas Visuais</strong> organizadas em 6 módulos</span>
+              </li>
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span>Acesso imediato pelo celular, tablet ou PC</span>
+              </li>
+              <li class="feat-miss">
+                <span class="icon-x" aria-hidden="true">✕</span>
+                <span><strong>Acesso por apenas 1 mês</strong> (não é vitalício)</span>
+              </li>
+              <li class="feat-miss">
+                <span class="icon-x" aria-hidden="true">✕</span>
+                <span>Não inclui os 3 Bônus de Bancada nem atualizações futuras</span>
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-outline btn-full"
+              id="btn-plano-basico"
+            >
+              QUERO O PLANO BÁSICO
+            </button>
+          </article>
+
+          <!-- CARD 2: PLANO COMPLETO (MAIS ESCOLHIDO) -->
+          <article class="plan-card plan-premium">
+            <div class="popular-ribbon">MAIS ESCOLHIDO</div>
+            <div class="plan-head">
+              <span class="plan-tier">PLANO COMPLETO — KIT DE BANCADA</span>
+              <p class="plan-old-price">De <s>R$ 97,00</s> por apenas</p>
+              <div class="plan-price-row">
+                <div class="plan-price">
+                  <span class="currency">R$</span>
+                  <span class="amount">25,90</span>
+                </div>
+                <span class="plan-cycle">Pagamento único — acesso vitalício</span>
+              </div>
+            </div>
+
+            <ul class="plan-features">
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span><strong>160 Fichas Visuais completas</strong> organizadas em 12 Módulos</span>
+              </li>
+              <li class="feat-bonus">
+                <span class="icon-star" aria-hidden="true">★</span>
+                <span><strong>BÔNUS 1:</strong> Tabela Visual de Equivalência e Substituição Segura</span>
+              </li>
+              <li class="feat-bonus">
+                <span class="icon-star" aria-hidden="true">★</span>
+                <span><strong>BÔNUS 2:</strong> Checklist Anti-Retorno Pré-Entrega (12 Pontos)</span>
+              </li>
+              <li class="feat-bonus">
+                <span class="icon-star" aria-hidden="true">★</span>
+                <span><strong>BÔNUS 3:</strong> Guia Express de Leitura de Datasheets</span>
+              </li>
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span><strong>Acesso Vitalício</strong> + Atualizações Gratuitas de novas fichas</span>
+              </li>
+              <li class="feat-ok">
+                <span class="icon-check" aria-hidden="true">✓</span>
+                <span>Suporte prioritário para acesso aos arquivos</span>
+              </li>
+            </ul>
+
+            <a
+              href="SEU_LINK_DE_CHECKOUT_AQUI"
+              class="btn btn-cta btn-full btn-lg"
+              id="btn-plano-completo"
+            >
+              QUERO O KIT COMPLETO DE BANCADA
+            </a>
+
+            <div class="payment-badges">
+              <span>⚡ Liberação imediata no Pix e Cartão</span>
+              <span>🔒 Compra 100% segura</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. GARANTIA ==================== -->
+    <section class="section section-alt" id="garantia">
+      <div class="container">
+        <div class="guarantee-open">
+          <div class="guarantee-seal" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="36" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M40 12l20 8v16c0 14-8.5 25.5-20 30-11.5-4.5-20-16-20-30V20l20-8z" fill="#16213E" stroke="#F59E0B" stroke-width="2.2"/>
+              <text x="40" y="42" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">7</text>
+              <text x="40" y="54" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">DIAS</text>
+            </svg>
+          </div>
+          <span class="eyebrow eyebrow-gold">GARANTIA INCONDICIONAL</span>
+          <h2>Risco Zero por 7 Dias</h2>
+          <p class="guarantee-text">
+            Acesse o Atlas Visual, abra as 160 fichas no seu celular e teste na sua bancada. Se você achar que o material não facilita o seu dia a dia ou não vale cada centavo, basta enviar um único e-mail dentro de 7 dias e devolvemos 100% do seu dinheiro sem perguntas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FAQ COMPLETO (7 PERGUNTAS + CTA ÚNICO) ==================== -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-header">
+          <span class="eyebrow">PERGUNTAS FREQUENTES</span>
+          <h2>Tire todas as suas dúvidas antes de acessar</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>1. Funciona no celular sem internet (modo offline) na bancada?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Após baixar os arquivos no seu celular, tablet ou computador, você consegue abrir e consultar todas as 160 fichas visuais mesmo sem conexão com a internet na bancada.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>2. Como e em quanto tempo eu recebo o acesso após o pagamento?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                O acesso é 100% digital e imediato. Assim que o pagamento via Pix ou cartão é confirmado, você recebe automaticamente o link de download e acesso no seu e-mail e WhatsApp.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>3. O material serve para quem está começando na eletrônica ou só para técnicos avançados?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Serve para os dois perfis. Os módulos iniciais explicam leitura e identificação visual de componentes do zero, enquanto os módulos avançados trazem medições na placa, fontes chaveadas e roteiros rápidos de diagnóstico para quem já trabalha na área.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>4. Posso imprimir as fichas para deixar plastificadas na minha bancada?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Com certeza. Todas as fichas são enviadas em alta resolução para que você possa imprimir, plastificar ou deixar coladas ao lado da sua estação de solda.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>5. Quais assuntos e componentes estão incluídos nos 12 módulos?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Resistores e códigos SMD/PTH, capacitores e critérios de ESR/tensão, indutores, diodos, transistores e pinagens, uso completo do multímetro, testes a frio e a quente, fontes lineares e chaveadas, reguladores, padrões de solda, conectores e roteiro lógico de falhas.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>6. O pagamento é único ou tem mensalidade?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Pagamento 100% único, sem mensalidades nem cobranças recorrentes. No Plano Completo você garante acesso vitalício e todas as futuras atualizações de novas fichas sem pagar nada a mais.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>7. Como funciona a garantia incondicional de 7 dias?</span>
+              <span class="faq-chevron" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>
+                Você acessa o material completo e testa na sua bancada por 7 dias. Se achar que as fichas não facilitam o seu trabalho ou não valem o investimento, basta enviar um único e-mail dentro de 7 dias e devolvemos 100% do valor pago, sem burocracia.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-cta-wrap">
+          <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="btn btn-xl btn-cta direct-checkout-link">
+            <span>QUERO ACESSAR AS 160 FICHAS AGORA</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-minimal">
+      <p class="footer-copy">© 2026 Atlas Visual do Técnico em Eletrônica. Todos os direitos reservados.</p>
+      <nav class="footer-links" aria-label="Links legais">
+        <a href="#termos" data-legal="termos">Termos de Uso</a>
+        <span aria-hidden="true">·</span>
+        <a href="#privacidade" data-legal="privacidade">Políticas de Privacidade</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-sticky-bar" aria-label="Atalho de acesso">
+    <div class="sticky-info">
+      <small>Kit Completo · 160 Fichas</small>
+      <strong>R$ 25,90</strong>
+    </div>
+    <a href="SEU_LINK_DE_CHECKOUT_AQUI" class="btn btn-cta btn-sm">ACESSAR AGORA</a>
+  </div>
+
+  <!-- Popup de Recall / Upgrade com Desconto no Plano Básico -->
+  <div class="modal-backdrop" id="recall-modal" hidden>
+    <div class="modal-dialog recall-dialog" role="dialog" aria-modal="true" aria-labelledby="recall-title">
+      <button type="button" class="modal-close" id="recall-close" aria-label="Fechar janela">×</button>
+
+      <span class="eyebrow eyebrow-warn">OFERTA ÚNICA DE UPGRADE · ECONOMIZE R$ 5,00</span>
+
+      <h3 id="recall-title">Espere! Leve o Plano Completo com desconto exclusivo antes de finalizar</h3>
+
+      <p class="recall-desc">
+        Em vez de levar apenas 70 fichas com <strong>acesso por apenas 1 mês</strong> no Plano Básico, desbloqueie todas as <strong>160 Fichas Visuais (12 Módulos)</strong>, os <strong>3 Bônus de Bancada</strong> e <strong>Acesso Vitalício</strong> com desconto imediato:
+      </p>
+
+      <div class="recall-price-box">
+        <span class="recall-old">De R$ 25,90</span>
+        <div class="recall-new">
+          <small>Por apenas</small>
+          <strong>R$ 20,90</strong>
+        </div>
+        <span class="recall-save">Economia de R$ 5,00 nesta tela</span>
+      </div>
+
+      <div class="recall-actions">
+        <a href="SEU_LINK_DE_CHECKOUT_2090_AQUI" class="btn btn-cta btn-full btn-lg" id="recall-accept-link">
+          SIM! Quero o Plano Completo por R$ 20,90
+        </a>
+
+        <a href="SEU_LINK_DE_CHECKOUT_1090_AQUI" class="recall-decline-link" id="recall-decline-link">
+          Não, obrigado. Quero continuar apenas com o Plano Básico por R$ 10,90 (acesso de 1 mês)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Discreto para Termos de Uso e Privacidade -->
+  <div class="modal-backdrop" id="legal-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+      <button type="button" class="modal-close" id="legal-close" aria-label="Fechar janela">×</button>
+      <span class="mono-tag">INFORMAÇÕES LEGAIS</span>
+      <h3 id="legal-title">Termos de Uso</h3>
+      <p class="modal-desc" id="legal-body"></p>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
