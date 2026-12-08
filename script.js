@@ -225,7 +225,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Modal Discreto para Termos de Uso e Políticas de Privacidade
+  // 5. Repasse dinâmico de UTMs e fbclid nos links da Cakto sem encodar {{...}}
+  function syncTrackingParamsOnCheckoutLinks() {
+    if (!window.location.search) return;
+
+    const incoming = new URLSearchParams(window.location.search);
+    const incomingEntries = [];
+    incoming.forEach((value, key) => {
+      if (value && value.trim() !== '') {
+        incomingEntries.push([key, value]);
+      }
+    });
+
+    if (incomingEntries.length === 0) return;
+
+    const checkoutLinks = document.querySelectorAll('a[href*="pay.cakto.com.br"]');
+
+    checkoutLinks.forEach((link) => {
+      const rawHref = link.getAttribute('href');
+      if (!rawHref) return;
+
+      const qIndex = rawHref.indexOf('?');
+      const baseUrl = qIndex === -1 ? rawHref : rawHref.slice(0, qIndex);
+      const existingQuery = qIndex === -1 ? '' : rawHref.slice(qIndex + 1);
+
+      const paramPairs = [];
+      const keyIndexMap = new Map();
+
+      if (existingQuery) {
+        existingQuery.split('&').forEach((segment) => {
+          if (!segment) return;
+          const eqIdx = segment.indexOf('=');
+          const k = eqIdx === -1 ? segment : segment.slice(0, eqIdx);
+          const v = eqIdx === -1 ? '' : segment.slice(eqIdx + 1);
+          keyIndexMap.set(k, paramPairs.length);
+          paramPairs.push([k, v]);
+        });
+      }
+
+      incomingEntries.forEach(([key, val]) => {
+        const formattedVal = val.includes('{{') ? val : encodeURIComponent(val);
+        if (keyIndexMap.has(key)) {
+          paramPairs[keyIndexMap.get(key)][1] = formattedVal;
+        } else {
+          keyIndexMap.set(key, paramPairs.length);
+          paramPairs.push([key, formattedVal]);
+        }
+      });
+
+      const finalQuery = paramPairs.map(([k, v]) => `${k}=${v}`).join('&');
+      link.setAttribute('href', finalQuery ? `${baseUrl}?${finalQuery}` : baseUrl);
+    });
+  }
+
+  syncTrackingParamsOnCheckoutLinks();
+
+  // 6. Modal Discreto para Termos de Uso e Políticas de Privacidade
   const legalModal = document.getElementById('legal-modal');
   const legalClose = document.getElementById('legal-close');
   const legalTitle = document.getElementById('legal-title');
