@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Carrossel Responsivo de Depoimentos + Swipe + Autoplay 2.5s + Lightbox
+  // 7. Carrossel Responsivo de Depoimentos + Swipe + Autoplay 1.2s + Lightbox
   const proofCarousel = document.getElementById('proof-carousel');
   const proofViewport = document.getElementById('proof-viewport');
   const proofTrack = document.getElementById('proof-track');
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isPaused) {
           goToSlide(currentIndex + 1);
         }
-      }, 2500);
+      }, 1200);
     }
 
     function stopAutoplay() {
@@ -425,21 +425,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Pausa suave no hover, foco ou toque/segurar
+    // Pausa apenas com o mouse em cima ou enquanto o dedo estiver pressionado na tela
     proofCarousel.addEventListener('mouseenter', () => {
       isPaused = true;
     });
     proofCarousel.addEventListener('mouseleave', () => {
       if (!proofLightbox || proofLightbox.hidden) {
         isPaused = false;
-      }
-    });
-    proofCarousel.addEventListener('focusin', () => {
-      isPaused = true;
-    });
-    proofCarousel.addEventListener('focusout', () => {
-      if (!proofLightbox || proofLightbox.hidden) {
-        isPaused = false;
+        restartAutoplay();
       }
     });
 
@@ -476,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (!proofLightbox || proofLightbox.hidden) {
             isPaused = false;
+            restartAutoplay();
           }
         },
         { passive: true }
