@@ -27,6 +27,8 @@
     <!-- ==================== 1. HERO (PRIMEIRA DOBRA VISÍVEL IMEDIATAMENTE) ==================== -->
     <section class="hero" id="hero">
       <div class="container hero-centered">
+        <div class="hero-top-pill">✨ Oferta especial válida por poucas horas</div>
+
         <h1 class="hero-headline">
           Pare de <span class="hero-highlight">perder dinheiro</span> com aparelho <span class="hero-highlight">voltando para a bancada</span>
         </h1>
@@ -44,6 +46,20 @@
           </a>
         </div>
 
+        <div class="hero-price-pill" aria-label="Oferta promocional de R$ 87,70 por R$ 25,90">
+          <s class="hero-price-old">R$ 87,70</s>
+          <strong class="hero-price-now">R$ 25,90</strong>
+          <span class="hero-discount-tag">70% OFF</span>
+        </div>
+
+        <ul class="hero-micro-checks" aria-label="Garantias da oferta">
+          <li><span class="micro-check" aria-hidden="true">✓</span> Envio imediato por e-mail</li>
+          <li class="micro-sep" aria-hidden="true">•</li>
+          <li><span class="micro-check" aria-hidden="true">✓</span> Pagamento único</li>
+          <li class="micro-sep" aria-hidden="true">•</li>
+          <li><span class="micro-check" aria-hidden="true">✓</span> 7 dias de garantia</li>
+        </ul>
+
         <div class="hero-mockup">
           <img
             id="hero-mockup-img"
@@ -53,35 +69,6 @@
             height="1024"
             loading="eager"
           />
-        </div>
-      </div>
-
-      <!-- Carrossel Contínuo Infinito de Fichas Reais -->
-      <div class="hero-carousel-wrap">
-        <p class="carousel-caption">Veja exemplos reais das fichas que você vai ter na palma da mão:</p>
-
-        <div class="carousel-viewport" role="region" aria-label="Galeria contínua de fichas reais na bancada">
-          <div class="carousel-track">
-            <!-- Conjunto 1 -->
-            <img class="carousel-card" src="./assets/ficha-1.jpg" alt="Ficha visual: Uso do Multímetro na Prática" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-2.jpg" alt="Ficha visual: Pinagem de Transistores SMD e TO-220 no celular" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-3.jpg" alt="Ficha visual: Pinagem de Transistores e Teste de Capacitores e ESR" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-4.jpg" alt="Ficha visual: Diagnóstico de Fontes e Teste de Diodos" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-5.jpg" alt="Ficha visual: Fontes Chaveadas e Código de Resistores SMD" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-6.jpg" alt="Ficha visual: Equivalência de Transistores de Potência" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-7.jpg" alt="Ficha visual: Teste de Capacitores e Diodos na bancada" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-8.jpg" alt="Ficha visual: Diagnóstico de Curto e Reguladores" width="819" height="1024" loading="eager" />
-
-            <!-- Conjunto 2 (duplicado para loop 100% contínuo sem emenda) -->
-            <img class="carousel-card" src="./assets/ficha-1.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-2.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-3.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-4.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-5.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-6.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-7.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-            <img class="carousel-card" src="./assets/ficha-8.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
-          </div>
         </div>
       </div>
     </section>
@@ -135,6 +122,37 @@
               </p>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Carrossel Contínuo Infinito de Fichas Reais (Pós-Dores) -->
+    <section class="carousel-section" id="exemplos-fichas">
+      <div class="hero-carousel-wrap">
+        <p class="carousel-caption">Veja exemplos reais das fichas que você vai ter na palma da mão:</p>
+
+        <div class="carousel-viewport" role="region" aria-label="Galeria contínua de fichas reais na bancada">
+          <div class="carousel-track">
+            <!-- Conjunto 1 -->
+            <img class="carousel-card" src="./assets/ficha-1.jpg" alt="Ficha visual: Uso do Multímetro na Prática" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-2.jpg" alt="Ficha visual: Pinagem de Transistores SMD e TO-220 no celular" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-3.jpg" alt="Ficha visual: Pinagem de Transistores e Teste de Capacitores e ESR" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-4.jpg" alt="Ficha visual: Diagnóstico de Fontes e Teste de Diodos" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-5.jpg" alt="Ficha visual: Fontes Chaveadas e Código de Resistores SMD" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-6.jpg" alt="Ficha visual: Equivalência de Transistores de Potência" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-7.jpg" alt="Ficha visual: Teste de Capacitores e Diodos na bancada" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-8.jpg" alt="Ficha visual: Diagnóstico de Curto e Reguladores" width="819" height="1024" loading="eager" />
+
+            <!-- Conjunto 2 (duplicado para loop 100% contínuo sem emenda) -->
+            <img class="carousel-card" src="./assets/ficha-1.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-2.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-3.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-4.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-5.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-6.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-7.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+            <img class="carousel-card" src="./assets/ficha-8.jpg" alt="" aria-hidden="true" width="819" height="1024" loading="eager" />
+          </div>
         </div>
       </div>
     </section>
@@ -879,15 +897,6 @@
       </nav>
     </div>
   </footer>
-
-  <!-- Mobile Sticky CTA -->
-  <div class="mobile-sticky-bar" aria-label="Atalho de acesso">
-    <div class="sticky-info">
-      <small>Kit Completo · 160 Fichas</small>
-      <strong>R$ 25,90</strong>
-    </div>
-    <a href="https://pay.cakto.com.br/cp9zfyr?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}" class="btn btn-cta btn-sm">ACESSAR AGORA</a>
-  </div>
 
   <!-- Popup de Recall / Upgrade com Desconto no Plano Básico -->
   <div class="modal-backdrop" id="recall-modal" hidden>
