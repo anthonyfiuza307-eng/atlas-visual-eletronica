@@ -46,8 +46,8 @@
           </a>
         </div>
 
-        <div class="hero-price-pill" aria-label="Oferta promocional de R$ 87,70 por R$ 25,90">
-          <s class="hero-price-old">R$ 87,70</s>
+        <div class="hero-price-pill" aria-label="Oferta promocional de R$ 90,00 por apenas R$ 25,90">
+          <span class="hero-price-text">De <s class="hero-price-old">R$ 90,00</s> por apenas</span>
           <strong class="hero-price-now">R$ 25,90</strong>
           <span class="hero-discount-tag">70% OFF</span>
         </div>
@@ -157,82 +157,120 @@
       </div>
     </section>
 
-    <!-- ==================== 3. O QUE VOCÊ VAI RECEBER + AMOSTRA INTERATIVA ==================== -->
+    <!-- ==================== 3. PROVAS SOCIAIS (VALIDAÇÃO CEDO NO MOBILE) ==================== -->
+    <section class="section section-alt" id="provas">
+      <div class="container">
+        <div class="social-proof-banner">
+          <div class="sp-stars" aria-label="Avaliação positiva de técnicos">★★★★★</div>
+          <h2>Quem já usa o Atlas na bancada aprova:</h2>
+          <p>Veja mensagens reais de técnicos e reparadores que já usam o Atlas na bancada para evitar prejuízo e acelerar diagnósticos.</p>
+        </div>
+
+        <div class="proof-carousel" id="proof-carousel">
+          <div class="proof-carousel-shell">
+            <button type="button" class="proof-arrow proof-prev" id="proof-prev" aria-label="Depoimento anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+
+            <div class="proof-viewport" id="proof-viewport">
+              <div class="proof-track" id="proof-track">
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-1.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Carlos — parte 1" aria-label="Ampliar depoimento do técnico Carlos">
+                    <img src="./assets/depoimento-1.jpg" alt="Mensagem real no WhatsApp do técnico Carlos sobre transistor SMD e placa fonte Samsung" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-2.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Carlos — parte 2" aria-label="Ampliar continuação do depoimento do técnico Carlos">
+                    <img src="./assets/depoimento-2.jpg" alt="Continuação da mensagem do técnico Carlos confirmando economia na bancada" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-3.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Marcos V. — parte 1" aria-label="Ampliar depoimento do técnico Marcos V.">
+                    <img src="./assets/depoimento-3.jpg" alt="Mensagem real no WhatsApp do técnico Marcos V. sobre teste a frio e roteiro visual" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-4.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Marcos V. — parte 2" aria-label="Ampliar continuação do depoimento do técnico Marcos V.">
+                    <img src="./assets/depoimento-4.jpg" alt="Continuação da mensagem do técnico Marcos V. pegando serviços com segurança" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-5.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Rogério — parte 1" aria-label="Ampliar depoimento do técnico Rogério">
+                    <img src="./assets/depoimento-5.jpg" alt="Mensagem real no WhatsApp do técnico Rogério com 6 anos de manutenção sobre baixa ESR" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-6.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Rogério — parte 2" aria-label="Ampliar continuação do depoimento do técnico Rogério">
+                    <img src="./assets/depoimento-6.jpg" alt="Continuação da mensagem do técnico Rogério elogiando o material direto ao ponto" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-7.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Everton — parte 1" aria-label="Ampliar depoimento do técnico Everton">
+                    <img src="./assets/depoimento-7.jpg" alt="Mensagem real no WhatsApp do técnico Everton sobre fichas plastificadas e checklist" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-8.jpg" data-lightbox-alt="Depoimento WhatsApp do técnico Everton — parte 2" aria-label="Ampliar continuação do depoimento do técnico Everton">
+                    <img src="./assets/depoimento-8.jpg" alt="Continuação da mensagem do técnico Everton aplicando o checklist com sua equipe" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="proof-arrow proof-next" id="proof-next" aria-label="Próximo depoimento">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="proof-dots" id="proof-dots" role="tablist" aria-label="Paginação dos depoimentos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. OS 12 MÓDULOS (COMPACTO PARA MOBILE) + AMOSTRA ==================== -->
     <section class="section" id="conteudo">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">O QUE VOCÊ VAI RECEBER</span>
           <h2>Atlas Visual do Técnico em Eletrônica (160 Fichas Técnicas)</h2>
           <p class="section-lead">
-            O acervo completo organizado em 12 módulos práticos para consulta rápida no celular, tablet ou computador.
+            12 módulos práticos organizados por etapa de bancada para consulta em segundos no celular, tablet ou PC.
           </p>
         </div>
 
-        <div class="modules-grid">
-          <article class="module-card">
-            <div class="module-top">
-              <span class="module-badge">MÓDULOS 1 A 3</span>
-              <span class="module-count">40 Fichas</span>
-            </div>
-            <h3>Fundamentos, Leitura e Famílias de Componentes</h3>
-            <p>
-              Identificação visual imediata de resistores, capacitores, indutores, diodos, transistores e códigos SMD/PTH sem confusão.
-            </p>
-            <div class="module-tags">
-              <span>Códigos SMD</span>
-              <span>Pinagens</span>
-              <span>Tolerância &amp; ESR</span>
-            </div>
-          </article>
-
-          <article class="module-card">
-            <div class="module-top">
-              <span class="module-badge">MÓDULOS 4 A 6</span>
-              <span class="module-count">40 Fichas</span>
-            </div>
-            <h3>Instrumentação e Medições na Prática</h3>
-            <p>
-              Como usar o multímetro com precisão em tensão, corrente, resistência, continuidade e testes a frio/a quente na placa.
-            </p>
-            <div class="module-tags">
-              <span>Multímetro</span>
-              <span>Teste a Frio</span>
-              <span>Teste a Quente</span>
-            </div>
-          </article>
-
-          <article class="module-card">
-            <div class="module-top">
-              <span class="module-badge">MÓDULOS 7 A 9</span>
-              <span class="module-count">40 Fichas</span>
-            </div>
-            <h3>Fontes de Alimentação, Reguladores e Circuitos</h3>
-            <p>
-              Arquitetura de fontes lineares e chaveadas, linhas de tensão, reguladores e pontos críticos de falha.
-            </p>
-            <div class="module-tags">
-              <span>Fontes Chaveadas</span>
-              <span>Reguladores</span>
-              <span>Linhas DC</span>
-            </div>
-          </article>
-
-          <article class="module-card">
-            <div class="module-top">
-              <span class="module-badge">MÓDULOS 10 A 12</span>
-              <span class="module-count">40 Fichas</span>
-            </div>
-            <h3>Placas, Soldas, Conectores e Diagnóstico de Falhas</h3>
-            <p>
-              Inspeção visual profissional, padrões de solda, interfaces e roteiro lógico para matar defeitos sem retorno.
-            </p>
-            <div class="module-tags">
-              <span>Solda &amp; Trilhas</span>
-              <span>Conectores</span>
-              <span>Roteiro Lógico</span>
-            </div>
-          </article>
-        </div>
+        <ul class="modules-compact-grid" aria-label="Lista dos 12 módulos práticos">
+          <li class="module-pill-item"><span class="mod-num">01</span><span>Leitura de Resistores e Códigos SMD</span></li>
+          <li class="module-pill-item"><span class="mod-num">02</span><span>Capacitores, Tensão e Critérios de ESR</span></li>
+          <li class="module-pill-item"><span class="mod-num">03</span><span>Diodos, Indutores e Pinagens (TO-220 / SMD)</span></li>
+          <li class="module-pill-item"><span class="mod-num">04</span><span>Uso do Multímetro na Bancada</span></li>
+          <li class="module-pill-item"><span class="mod-num">05</span><span>Medições de Tensão, Corrente e Continuidade</span></li>
+          <li class="module-pill-item"><span class="mod-num">06</span><span>Testes a Frio e a Quente na Placa</span></li>
+          <li class="module-pill-item"><span class="mod-num">07</span><span>Fontes Lineares e Chaveadas</span></li>
+          <li class="module-pill-item"><span class="mod-num">08</span><span>Reguladores de Tensão e Linhas DC</span></li>
+          <li class="module-pill-item"><span class="mod-num">09</span><span>Pontos Críticos e Proteções de Fonte</span></li>
+          <li class="module-pill-item"><span class="mod-num">10</span><span>Padrões de Solda, Trilhas e Inspeção</span></li>
+          <li class="module-pill-item"><span class="mod-num">11</span><span>Interfaces, Conectores e Sinais</span></li>
+          <li class="module-pill-item"><span class="mod-num">12</span><span>Roteiro Lógico Anti-Retorno</span></li>
+        </ul>
 
         <!-- Interactive Visual Ficha Previewer -->
         <div class="ficha-preview-box" id="amostra">
@@ -416,149 +454,25 @@
       </div>
     </section>
 
-    <!-- ==================== 4. PARA QUEM É ==================== -->
-    <section class="section section-alt" id="para-quem">
-      <div class="container">
-        <div class="section-header">
+    <!-- ==================== 5. PARA QUEM É (COMPACTO E DIRETO) ==================== -->
+    <section class="section section-alt section-compact" id="para-quem">
+      <div class="container container-narrow">
+        <div class="section-header compact-header">
           <span class="eyebrow">PERFIL DE BANCADA</span>
-          <h2>Para quem este Atlas Visual foi construído</h2>
+          <h2>Para quem o Atlas Visual foi feito</h2>
         </div>
 
-        <div class="audience-grid">
-          <article class="audience-card">
-            <div class="audience-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h3>Técnicos de bancada e reparadores</h3>
-            <p>
-              Que consertam placas, fontes, eletrodomésticos, áudio, TVs ou eletrônica geral e querem mais velocidade e zero retorno de garantia.
-            </p>
-          </article>
-
-          <article class="audience-card">
-            <div class="audience-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Iniciantes na manutenção</h3>
-            <p>
-              Que já sabem soldar e usar o multímetro, mas ainda travam na hora de identificar componentes e interpretar defeitos na placa.
-            </p>
-          </article>
-
-          <article class="audience-card">
-            <div class="audience-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" stroke="currentColor" stroke-width="2"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
-            <h3>Estudantes de eletrônica e automação</h3>
-            <p>
-              Que precisam transformar teoria confusa em referência visual clara e fácil de memorizar.
-            </p>
-          </article>
-
-          <article class="audience-card">
-            <div class="audience-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="6" height="6" stroke="currentColor" stroke-width="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
-            <h3>Hobbystas e makers</h3>
-            <p>
-              Que montam e reparam seus próprios projetos e querem evitar queimar componentes por erro básico de ligação ou polaridade.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. PROVAS SOCIAIS (CARROSSEL DE PRINTS) ==================== -->
-    <section class="section" id="provas">
-      <div class="container">
-        <div class="social-proof-banner">
-          <div class="sp-stars" aria-label="Avaliação positiva de técnicos">★★★★★</div>
-          <h2>Quem já usa o Atlas na bancada aprova:</h2>
-          <p>Veja mensagens reais de técnicos e iniciantes que evitaram prejuízo e aceleraram seus diagnósticos.</p>
-        </div>
-
-        <div class="proof-carousel" id="proof-carousel">
-          <div class="proof-carousel-shell">
-            <button type="button" class="proof-arrow proof-prev" id="proof-prev" aria-label="Depoimento anterior">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-
-            <div class="proof-viewport" id="proof-viewport">
-              <div class="proof-track" id="proof-track">
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-1.jpg" data-lightbox-alt="Depoimento WhatsApp de Carlos Aluno — parte 1" aria-label="Ampliar depoimento de Carlos">
-                    <img src="./assets/depoimento-1.jpg" alt="Depoimento real no WhatsApp de Carlos Aluno sobre transistor SMD e placa fonte Samsung" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-2.jpg" data-lightbox-alt="Depoimento WhatsApp de Carlos Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Carlos">
-                    <img src="./assets/depoimento-2.jpg" alt="Continuação do depoimento de Carlos Aluno confirmando economia na bancada" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-3.jpg" data-lightbox-alt="Depoimento WhatsApp de Marcos V Aluno — parte 1" aria-label="Ampliar depoimento de Marcos V">
-                    <img src="./assets/depoimento-3.jpg" alt="Depoimento real no WhatsApp de Marcos V Aluno sobre teste a frio e roteiro visual" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-4.jpg" data-lightbox-alt="Depoimento WhatsApp de Marcos V Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Marcos V">
-                    <img src="./assets/depoimento-4.jpg" alt="Continuação do depoimento de Marcos V Aluno pegando serviços com segurança" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-5.jpg" data-lightbox-alt="Depoimento WhatsApp de Rogério Aluno — parte 1" aria-label="Ampliar depoimento de Rogério">
-                    <img src="./assets/depoimento-5.jpg" alt="Depoimento real no WhatsApp de Rogério Aluno com 6 anos de manutenção sobre baixa ESR" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-6.jpg" data-lightbox-alt="Depoimento WhatsApp de Rogério Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Rogério">
-                    <img src="./assets/depoimento-6.jpg" alt="Continuação do depoimento de Rogério Aluno elogiando o material direto ao ponto" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-7.jpg" data-lightbox-alt="Depoimento WhatsApp de Everton Aluno — parte 1" aria-label="Ampliar depoimento de Everton">
-                    <img src="./assets/depoimento-7.jpg" alt="Depoimento real no WhatsApp de Everton Aluno sobre fichas plastificadas e checklist" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-
-                <div class="proof-slide">
-                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-8.jpg" data-lightbox-alt="Depoimento WhatsApp de Everton Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Everton">
-                    <img src="./assets/depoimento-8.jpg" alt="Continuação do depoimento de Everton Aluno aplicando o checklist com sua equipe" width="472" height="1024" loading="lazy" />
-                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <button type="button" class="proof-arrow proof-next" id="proof-next" aria-label="Próximo depoimento">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </div>
-
-          <div class="proof-dots" id="proof-dots" role="tablist" aria-label="Paginação dos depoimentos"></div>
-        </div>
+        <ul class="audience-compact-list">
+          <li><span class="aud-check" aria-hidden="true">✓</span> <strong>Técnicos de bancada e reparadores:</strong> consulta rápida antes de soldar, zero retorno.</li>
+          <li><span class="aud-check" aria-hidden="true">✓</span> <strong>Iniciantes na eletrônica:</strong> identificação de componentes e testes sem travar.</li>
+          <li><span class="aud-check" aria-hidden="true">✓</span> <strong>Estudantes técnicos e de automação:</strong> referência visual clara e prática.</li>
+          <li><span class="aud-check" aria-hidden="true">✓</span> <strong>Hobbystas e reparadores autônomos:</strong> evita queimar peças por erro de ligação.</li>
+        </ul>
       </div>
     </section>
 
     <!-- ==================== 6. BÔNUS (VALORES INDIVIDUAIS + SOMA R$ 87,70) ==================== -->
-    <section class="section section-alt" id="bonus">
+    <section class="section" id="bonus">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow eyebrow-gold">INCLUSOS NO PLANO COMPLETO</span>
@@ -619,7 +533,7 @@
     </section>
 
     <!-- ==================== 7. PLANOS ==================== -->
-    <section class="section" id="planos">
+    <section class="section section-alt" id="planos">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">ESCOLHA SEU ACESSO</span>
@@ -713,7 +627,7 @@
               </li>
               <li class="feat-ok">
                 <span class="icon-check" aria-hidden="true">✓</span>
-                <span>Suporte prioritário para acesso aos arquivos</span>
+                <span>Suporte prioritário via WhatsApp e e-mail com resposta em até 2 horas úteis para acesso aos arquivos</span>
               </li>
             </ul>
 
@@ -735,7 +649,7 @@
     </section>
 
     <!-- ==================== 8. GARANTIA ==================== -->
-    <section class="section section-alt" id="garantia">
+    <section class="section" id="garantia">
       <div class="container">
         <div class="guarantee-layout">
           <div class="guarantee-seal-wrap" aria-hidden="true">
@@ -782,7 +696,7 @@
     </section>
 
     <!-- ==================== 9. FAQ COMPLETO (7 PERGUNTAS + CTA ÚNICO) ==================== -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container container-narrow">
         <div class="section-header">
           <span class="eyebrow">PERGUNTAS FREQUENTES</span>
