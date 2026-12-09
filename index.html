@@ -450,57 +450,91 @@
       </div>
     </section>
 
-    <!-- ==================== 5. PROVAS SOCIAIS ==================== -->
+    <!-- ==================== 5. PROVAS SOCIAIS (CARROSSEL DE PRINTS) ==================== -->
     <section class="section" id="provas">
       <div class="container">
         <div class="social-proof-banner">
           <div class="sp-stars" aria-label="Avaliação positiva de técnicos">★★★★★</div>
-          <h2>+3.800 técnicos e estudantes já utilizam as fichas visuais na bancada todos os dias.</h2>
-          <p>Relatos reais de quem deixou a apostila parada de lado e passou a consultar o Atlas direto ao lado da manta térmica.</p>
+          <h2>Quem já usa o Atlas na bancada aprova:</h2>
+          <p>Veja mensagens reais de técnicos e iniciantes que evitaram prejuízo e aceleraram seus diagnósticos.</p>
         </div>
 
-        <div class="testimonials-grid">
-          <article class="testimonial-card">
-            <div class="t-meta">
-              <span class="t-avatar" aria-hidden="true">CM</span>
-              <div>
-                <strong>Carlos M.</strong>
-                <span>Técnico em Manutenção</span>
-              </div>
-              <span class="t-verified">✓ Bancada</span>
-            </div>
-            <blockquote>
-              “Eu deixava o celular do lado da manta térmica só para conferir pinagem de transistor e código SMD. Na primeira semana já me salvou de comprar uma placa inteira à toa.”
-            </blockquote>
-          </article>
+        <div class="proof-carousel" id="proof-carousel">
+          <div class="proof-carousel-shell">
+            <button type="button" class="proof-arrow proof-prev" id="proof-prev" aria-label="Depoimento anterior">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-          <article class="testimonial-card">
-            <div class="t-meta">
-              <span class="t-avatar" aria-hidden="true">RS</span>
-              <div>
-                <strong>Rafael S.</strong>
-                <span>Eletrônica Geral</span>
-              </div>
-              <span class="t-verified">✓ Bancada</span>
-            </div>
-            <blockquote>
-              “Muito melhor que ficar caçando vídeo no YouTube no meio do serviço. Bato o olho na ficha, vejo o teste e já parto para a solda.”
-            </blockquote>
-          </article>
+            <div class="proof-viewport" id="proof-viewport">
+              <div class="proof-track" id="proof-track">
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-1.jpg" data-lightbox-alt="Depoimento WhatsApp de Carlos Aluno — parte 1" aria-label="Ampliar depoimento de Carlos">
+                    <img src="./assets/depoimento-1.jpg" alt="Depoimento real no WhatsApp de Carlos Aluno sobre transistor SMD e placa fonte Samsung" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
 
-          <article class="testimonial-card">
-            <div class="t-meta">
-              <span class="t-avatar" aria-hidden="true">LA</span>
-              <div>
-                <strong>Lucas A.</strong>
-                <span>Estudante Técnico</span>
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-2.jpg" data-lightbox-alt="Depoimento WhatsApp de Carlos Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Carlos">
+                    <img src="./assets/depoimento-2.jpg" alt="Continuação do depoimento de Carlos Aluno confirmando economia na bancada" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-3.jpg" data-lightbox-alt="Depoimento WhatsApp de Marcos V Aluno — parte 1" aria-label="Ampliar depoimento de Marcos V">
+                    <img src="./assets/depoimento-3.jpg" alt="Depoimento real no WhatsApp de Marcos V Aluno sobre teste a frio e roteiro visual" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-4.jpg" data-lightbox-alt="Depoimento WhatsApp de Marcos V Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Marcos V">
+                    <img src="./assets/depoimento-4.jpg" alt="Continuação do depoimento de Marcos V Aluno pegando serviços com segurança" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-5.jpg" data-lightbox-alt="Depoimento WhatsApp de Rogério Aluno — parte 1" aria-label="Ampliar depoimento de Rogério">
+                    <img src="./assets/depoimento-5.jpg" alt="Depoimento real no WhatsApp de Rogério Aluno com 6 anos de manutenção sobre baixa ESR" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-6.jpg" data-lightbox-alt="Depoimento WhatsApp de Rogério Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Rogério">
+                    <img src="./assets/depoimento-6.jpg" alt="Continuação do depoimento de Rogério Aluno elogiando o material direto ao ponto" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-7.jpg" data-lightbox-alt="Depoimento WhatsApp de Everton Aluno — parte 1" aria-label="Ampliar depoimento de Everton">
+                    <img src="./assets/depoimento-7.jpg" alt="Depoimento real no WhatsApp de Everton Aluno sobre fichas plastificadas e checklist" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
+
+                <div class="proof-slide">
+                  <button type="button" class="proof-card" data-lightbox-src="./assets/depoimento-8.jpg" data-lightbox-alt="Depoimento WhatsApp de Everton Aluno — parte 2" aria-label="Ampliar continuação do depoimento de Everton">
+                    <img src="./assets/depoimento-8.jpg" alt="Continuação do depoimento de Everton Aluno aplicando o checklist com sua equipe" width="472" height="1024" loading="lazy" />
+                    <span class="proof-zoom-badge" aria-hidden="true">🔍 Ampliar</span>
+                  </button>
+                </div>
               </div>
-              <span class="t-verified">✓ Verificado</span>
             </div>
-            <blockquote>
-              “Para quem está começando na bancada, a parte de fontes e diagnóstico de falhas vale 10x o valor cobrado.”
-            </blockquote>
-          </article>
+
+            <button type="button" class="proof-arrow proof-next" id="proof-next" aria-label="Próximo depoimento">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="proof-dots" id="proof-dots" role="tablist" aria-label="Paginação dos depoimentos"></div>
         </div>
       </div>
     </section>
@@ -896,6 +930,14 @@
       <span class="mono-tag">INFORMAÇÕES LEGAIS</span>
       <h3 id="legal-title">Termos de Uso</h3>
       <p class="modal-desc" id="legal-body"></p>
+    </div>
+  </div>
+
+  <!-- Lightbox para Ampliação dos Prints de Depoimentos -->
+  <div class="modal-backdrop" id="proof-lightbox" hidden>
+    <div class="modal-dialog lightbox-dialog" role="dialog" aria-modal="true" aria-label="Visualização ampliada do depoimento">
+      <button type="button" class="modal-close lightbox-close" id="lightbox-close" aria-label="Fechar imagem ampliada">×</button>
+      <img id="lightbox-img" src="" alt="" />
     </div>
   </div>
 

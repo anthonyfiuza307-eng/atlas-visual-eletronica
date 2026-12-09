@@ -321,6 +321,226 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 7. Carrossel Responsivo de Depoimentos + Swipe + Autoplay 5s + Lightbox
+  const proofCarousel = document.getElementById('proof-carousel');
+  const proofViewport = document.getElementById('proof-viewport');
+  const proofTrack = document.getElementById('proof-track');
+  const proofPrev = document.getElementById('proof-prev');
+  const proofNext = document.getElementById('proof-next');
+  const proofDotsWrap = document.getElementById('proof-dots');
+  const proofLightbox = document.getElementById('proof-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  if (proofCarousel && proofTrack) {
+    const slides = proofTrack.querySelectorAll('.proof-slide');
+    let currentIndex = 0;
+    let autoplayTimer = null;
+    let isPaused = false;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let didSwipe = false;
+
+    const getPerView = () => (window.innerWidth >= 900 ? 3 : 1);
+    const getMaxIndex = () => Math.max(0, slides.length - getPerView());
+
+    function renderDots() {
+      if (!proofDotsWrap) return;
+      const maxIndex = getMaxIndex();
+      proofDotsWrap.innerHTML = '';
+
+      for (let i = 0; i <= maxIndex; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'proof-dot' + (i === currentIndex ? ' is-active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', String(i === currentIndex));
+        dot.setAttribute('aria-label', `Ver depoimento ${i + 1}`);
+        dot.addEventListener('click', () => {
+          goToSlide(i);
+          restartAutoplay();
+        });
+        proofDotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateDotsState() {
+      if (!proofDotsWrap) return;
+      const dots = proofDotsWrap.querySelectorAll('.proof-dot');
+      dots.forEach((dot, idx) => {
+        const active = idx === currentIndex;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    function goToSlide(index) {
+      const perView = getPerView();
+      const maxIndex = getMaxIndex();
+
+      if (index > maxIndex) {
+        currentIndex = 0;
+      } else if (index < 0) {
+        currentIndex = maxIndex;
+      } else {
+        currentIndex = index;
+      }
+
+      const offsetPercent = currentIndex * (100 / perView);
+      proofTrack.style.transform = `translate3d(-${offsetPercent}%, 0, 0)`;
+      updateDotsState();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      autoplayTimer = setInterval(() => {
+        if (!isPaused) {
+          goToSlide(currentIndex + 1);
+        }
+      }, 5000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function restartAutoplay() {
+      startAutoplay();
+    }
+
+    if (proofPrev) {
+      proofPrev.addEventListener('click', () => {
+        goToSlide(currentIndex - 1);
+        restartAutoplay();
+      });
+    }
+
+    if (proofNext) {
+      proofNext.addEventListener('click', () => {
+        goToSlide(currentIndex + 1);
+        restartAutoplay();
+      });
+    }
+
+    // Pausa suave no hover, foco ou toque/segurar
+    proofCarousel.addEventListener('mouseenter', () => {
+      isPaused = true;
+    });
+    proofCarousel.addEventListener('mouseleave', () => {
+      if (!proofLightbox || proofLightbox.hidden) {
+        isPaused = false;
+      }
+    });
+    proofCarousel.addEventListener('focusin', () => {
+      isPaused = true;
+    });
+    proofCarousel.addEventListener('focusout', () => {
+      if (!proofLightbox || proofLightbox.hidden) {
+        isPaused = false;
+      }
+    });
+
+    // Suporte a Touch / Swipe no Mobile
+    if (proofViewport) {
+      proofViewport.addEventListener(
+        'touchstart',
+        (e) => {
+          isPaused = true;
+          didSwipe = false;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      proofViewport.addEventListener(
+        'touchend',
+        (e) => {
+          const touchEndX = e.changedTouches[0].clientX;
+          const touchEndY = e.changedTouches[0].clientY;
+          const dx = touchEndX - touchStartX;
+          const dy = touchEndY - touchStartY;
+
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            didSwipe = true;
+            if (dx < 0) {
+              goToSlide(currentIndex + 1);
+            } else {
+              goToSlide(currentIndex - 1);
+            }
+            restartAutoplay();
+          }
+
+          if (!proofLightbox || proofLightbox.hidden) {
+            isPaused = false;
+          }
+        },
+        { passive: true }
+      );
+
+      proofViewport.addEventListener('touchcancel', () => {
+        if (!proofLightbox || proofLightbox.hidden) {
+          isPaused = false;
+        }
+      });
+    }
+
+    // Lightbox ao clicar em qualquer print
+    proofTrack.querySelectorAll('.proof-card').forEach((card) => {
+      card.addEventListener('click', (event) => {
+        if (didSwipe) {
+          didSwipe = false;
+          event.preventDefault();
+          return;
+        }
+        const src = card.dataset.lightboxSrc;
+        const alt = card.dataset.lightboxAlt || 'Depoimento ampliado';
+        if (!src || !proofLightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        isPaused = true;
+        openModal(proofLightbox);
+      });
+    });
+
+    const closeProofLightbox = () => {
+      closeModal(proofLightbox);
+      isPaused = false;
+    };
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', closeProofLightbox);
+    }
+
+    if (proofLightbox) {
+      proofLightbox.addEventListener('click', (event) => {
+        if (event.target === proofLightbox) {
+          closeProofLightbox();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && proofLightbox && !proofLightbox.hidden) {
+        closeProofLightbox();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      const maxIndex = getMaxIndex();
+      if (currentIndex > maxIndex) currentIndex = maxIndex;
+      renderDots();
+      goToSlide(currentIndex);
+    });
+
+    renderDots();
+    goToSlide(0);
+    startAutoplay();
+  }
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       if (recallModal && !recallModal.hidden) closeModal(recallModal);
