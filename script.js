@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Carrossel Responsivo de Depoimentos + Swipe + Autoplay 5s + Lightbox
+  // 7. Carrossel Responsivo de Depoimentos + Swipe + Autoplay 2.5s + Lightbox
   const proofCarousel = document.getElementById('proof-carousel');
   const proofViewport = document.getElementById('proof-viewport');
   const proofTrack = document.getElementById('proof-track');
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!isPaused) {
           goToSlide(currentIndex + 1);
         }
-      }, 5000);
+      }, 2500);
     }
 
     function stopAutoplay() {
