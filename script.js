@@ -1,4 +1,4 @@
-// Atlas Visual do Técnico em Eletrônica — Interatividade & Canvas
+// EletroGuia do Técnico em Eletrônica — Interatividade & Canvas
 
 document.addEventListener('DOMContentLoaded', () => {
   // 0. Barra de Escassez — Contador regressivo sincronizado com Brasília (America/Sao_Paulo)
@@ -141,8 +141,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Mockup já integrada via mix-blend-mode no CSS para preservar lombada e componentes escuros
   const mockupImg = document.getElementById('hero-mockup-img');
-  removeBlackBackground(mockupImg);
+  if (mockupImg && mockupImg.dataset.removeBg === 'true') {
+    removeBlackBackground(mockupImg);
+  }
 
   // 2. Tabs de Preview Interativo das Fichas Visuais
   const tabButtons = document.querySelectorAll('.tab-btn');
@@ -310,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const LEGAL_CONTENT = {
     termos: {
       title: 'Termos de Uso',
-      body: 'O Atlas Visual do Técnico em Eletrônica é um produto digital licenciado para uso individual de consulta e estudo. A reprodução, revenda ou distribuição não autorizada dos arquivos é proibida. Você conta com garantia incondicional de 7 dias corridos após a compra.',
+      body: 'O EletroGuia do Técnico em Eletrônica é um produto digital licenciado para uso individual de consulta e estudo. A reprodução, revenda ou distribuição não autorizada dos arquivos é proibida. Você conta com garantia incondicional de 7 dias corridos após a compra.',
     },
     privacidade: {
       title: 'Políticas de Privacidade',

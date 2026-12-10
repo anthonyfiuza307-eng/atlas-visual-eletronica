@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ATLAS VISUAL DO TÉCNICO EM ELETRÔNICA — ENGENHARIA NAVY, CIANO & ÂMBAR
+   ELETROGUIA DO TÉCNICO EM ELETRÔNICA — ENGENHARIA NAVY, CIANO & ÂMBAR
    Paleta Estratégica:
    - Fundo Principal: Azul Marinho Técnico (#0B132B -> #111D3B)
    - Superfícies/Cards: Azul Ardósia Elevado (#16213E / #1E293B)
@@ -474,7 +474,7 @@ strong {
 
 .hero-mockup {
   width: 100%;
-  max-width: 290px;
+  max-width: 340px;
   margin-top: 6px;
   background: transparent;
   border: none;
@@ -483,7 +483,7 @@ strong {
 
 @media (min-width: 640px) {
   .hero-mockup {
-    max-width: 400px;
+    max-width: 480px;
   }
 }
 
@@ -491,7 +491,8 @@ strong {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 36px rgba(4, 9, 24, 0.72));
+  border-radius: 16px;
+  mix-blend-mode: lighten;
 }
 
 .hero-mockup img.is-blend-fallback {
