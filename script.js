@@ -189,23 +189,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. Novo Popup de Recall / Saída (Plano Básico + Exit Intent Desktop/Mobile)
+  // 4. Popup de Recall exclusivamente ao clicar no Plano Básico (R$ 10,90)
   const btnPlanoBasico = document.getElementById('btn-plano-basico');
   const recallModal = document.getElementById('recall-modal');
   const recallClose = document.getElementById('recall-close');
-  const recallDeclineLink = document.getElementById('recall-decline-link');
   const recallCountdownEl = document.getElementById('recall-countdown');
 
-  const EXIT_SESSION_KEY = 'atlas_exit_intent_shown';
-  let openedFromBasicPlan = false;
   let recallCountdownTimer = null;
-  let hasShownExitPopup = false;
-
-  try {
-    hasShownExitPopup = sessionStorage.getItem(EXIT_SESSION_KEY) === '1';
-  } catch (e) {
-    hasShownExitPopup = false;
-  }
 
   function formatMmSs(totalSeconds) {
     const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
@@ -242,40 +232,37 @@ document.addEventListener('DOMContentLoaded', () => {
   function openModal(modalEl) {
     if (!modalEl) return;
     modalEl.hidden = false;
+    modalEl.style.display = 'grid';
+    modalEl.style.pointerEvents = 'auto';
     document.body.style.overflow = 'hidden';
   }
 
   function closeModal(modalEl) {
     if (!modalEl) return;
     modalEl.hidden = true;
+    modalEl.style.display = 'none';
+    modalEl.style.pointerEvents = 'none';
     document.body.style.overflow = '';
     if (modalEl === recallModal) {
       stopRecallCountdown();
     }
   }
 
-  function openRecallModal(fromBasicPlan) {
-    if (!recallModal) return;
-    openedFromBasicPlan = Boolean(fromBasicPlan);
-    openModal(recallModal);
-    startRecallCountdown();
+  // Garante que o popup inicia 100% fechado ao carregar a página
+  if (recallModal) {
+    closeModal(recallModal);
   }
 
   if (btnPlanoBasico) {
     btnPlanoBasico.addEventListener('click', (event) => {
       event.preventDefault();
-      openRecallModal(true);
+      openModal(recallModal);
+      startRecallCountdown();
     });
   }
 
   if (recallClose) {
     recallClose.addEventListener('click', () => closeModal(recallModal));
-  }
-
-  if (recallDeclineLink) {
-    recallDeclineLink.addEventListener('click', () => {
-      closeModal(recallModal);
-    });
   }
 
   if (recallModal) {
@@ -286,77 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Exit Intent: Desktop (mouse saindo pelo topo) + Mobile (voltar / 35s inatividade), 1x por sessão
-  const isMobileExitEnv = () =>
-    window.innerWidth < 900 || window.matchMedia('(pointer: coarse)').matches;
-
-  let mobileInactivityTimer = null;
-
-  function markExitShown() {
-    hasShownExitPopup = true;
-    if (mobileInactivityTimer) {
-      clearTimeout(mobileInactivityTimer);
-      mobileInactivityTimer = null;
-    }
-    try {
-      sessionStorage.setItem(EXIT_SESSION_KEY, '1');
-    } catch (e) {
-      // ignora restrição de storage
-    }
-  }
-
-  function triggerExitIntent() {
-    if (hasShownExitPopup) return;
-    if (!recallModal || !recallModal.hidden) return;
-    const legalEl = document.getElementById('legal-modal');
-    if (legalEl && !legalEl.hidden) return;
-    const lightbox = document.getElementById('proof-lightbox');
-    if (lightbox && !lightbox.hidden) return;
-
-    markExitShown();
-    openRecallModal(false);
-  }
-
-  document.addEventListener('mouseout', (event) => {
-    if (!event.relatedTarget && !event.toElement && event.clientY <= 0) {
-      triggerExitIntent();
-    }
-  });
-
-  function resetMobileInactivityTimer() {
-    if (hasShownExitPopup || !isMobileExitEnv()) return;
-    if (mobileInactivityTimer) {
-      clearTimeout(mobileInactivityTimer);
-    }
-    mobileInactivityTimer = setTimeout(() => {
-      triggerExitIntent();
-    }, 35000);
-  }
-
-  if (!hasShownExitPopup) {
-    if (isMobileExitEnv()) {
-      resetMobileInactivityTimer();
-      try {
-        if (!window.history.state || !window.history.state.atlasExitGuard) {
-          window.history.pushState({ atlasExitGuard: true }, '', window.location.href);
-        }
-      } catch (e) {
-        // ignora erro de history API
-      }
-    }
-
-    ['touchstart', 'scroll', 'click', 'keydown'].forEach((evtName) => {
-      window.addEventListener(evtName, resetMobileInactivityTimer, { passive: true });
-    });
-
-    window.addEventListener('popstate', () => {
-      if (!hasShownExitPopup && isMobileExitEnv()) {
-        triggerExitIntent();
-      }
-    });
-  }
-
-  // 5. Repasse seguro de UTMs reais da URL para os links de checkout da Cakto
+  // 5. Repasse seguro de UTMs reais da URL para os links de checkout da Cakto (sem usar new URL)
   function syncTrackingParamsOnCheckoutLinks() {
     try {
       const rawSearch = window.location.search;
@@ -370,10 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           const currentHref = link.getAttribute('href');
           if (!currentHref) return;
-          const separator = currentHref.indexOf('?') === -1 ? '?' : '&';
-          link.setAttribute('href', currentHref + separator + cleanQuery);
+          const qIndex = currentHref.indexOf('?');
+          const baseUrl = qIndex === -1 ? currentHref : currentHref.slice(0, qIndex);
+          link.setAttribute('href', `${baseUrl}?${cleanQuery}`);
         } catch (innerErr) {
-          // mantém o link base funcionando caso ocorra erro isolado
+          // mantém o href base em caso de erro isolado
         }
       });
     } catch (e) {
