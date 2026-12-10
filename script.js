@@ -273,11 +273,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (recallDeclineLink) {
-    recallDeclineLink.addEventListener('click', (event) => {
-      if (!openedFromBasicPlan) {
-        event.preventDefault();
-        closeModal(recallModal);
-      }
+    recallDeclineLink.addEventListener('click', () => {
+      closeModal(recallModal);
     });
   }
 
@@ -311,7 +308,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function triggerExitIntent() {
     if (hasShownExitPopup) return;
     if (!recallModal || !recallModal.hidden) return;
-    if (legalModal && !legalModal.hidden) return;
+    const legalEl = document.getElementById('legal-modal');
+    if (legalEl && !legalEl.hidden) return;
     const lightbox = document.getElementById('proof-lightbox');
     if (lightbox && !lightbox.hidden) return;
 
@@ -358,57 +356,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Repasse dinâmico de UTMs e fbclid nos links da Cakto sem encodar {{...}}
+  // 5. Repasse seguro de UTMs reais da URL para os links de checkout da Cakto
   function syncTrackingParamsOnCheckoutLinks() {
-    if (!window.location.search) return;
+    try {
+      const rawSearch = window.location.search;
+      if (!rawSearch || rawSearch.length <= 1) return;
 
-    const incoming = new URLSearchParams(window.location.search);
-    const incomingEntries = [];
-    incoming.forEach((value, key) => {
-      if (value && value.trim() !== '') {
-        incomingEntries.push([key, value]);
-      }
-    });
+      const cleanQuery = rawSearch.charAt(0) === '?' ? rawSearch.slice(1) : rawSearch;
+      if (!cleanQuery) return;
 
-    if (incomingEntries.length === 0) return;
-
-    const checkoutLinks = document.querySelectorAll('a[href*="pay.cakto.com.br"]');
-
-    checkoutLinks.forEach((link) => {
-      const rawHref = link.getAttribute('href');
-      if (!rawHref) return;
-
-      const qIndex = rawHref.indexOf('?');
-      const baseUrl = qIndex === -1 ? rawHref : rawHref.slice(0, qIndex);
-      const existingQuery = qIndex === -1 ? '' : rawHref.slice(qIndex + 1);
-
-      const paramPairs = [];
-      const keyIndexMap = new Map();
-
-      if (existingQuery) {
-        existingQuery.split('&').forEach((segment) => {
-          if (!segment) return;
-          const eqIdx = segment.indexOf('=');
-          const k = eqIdx === -1 ? segment : segment.slice(0, eqIdx);
-          const v = eqIdx === -1 ? '' : segment.slice(eqIdx + 1);
-          keyIndexMap.set(k, paramPairs.length);
-          paramPairs.push([k, v]);
-        });
-      }
-
-      incomingEntries.forEach(([key, val]) => {
-        const formattedVal = val.includes('{{') ? val : encodeURIComponent(val);
-        if (keyIndexMap.has(key)) {
-          paramPairs[keyIndexMap.get(key)][1] = formattedVal;
-        } else {
-          keyIndexMap.set(key, paramPairs.length);
-          paramPairs.push([key, formattedVal]);
+      const checkoutLinks = document.querySelectorAll('a[href*="pay.cakto.com.br"]');
+      checkoutLinks.forEach((link) => {
+        try {
+          const currentHref = link.getAttribute('href');
+          if (!currentHref) return;
+          const separator = currentHref.indexOf('?') === -1 ? '?' : '&';
+          link.setAttribute('href', currentHref + separator + cleanQuery);
+        } catch (innerErr) {
+          // mantém o link base funcionando caso ocorra erro isolado
         }
       });
-
-      const finalQuery = paramPairs.map(([k, v]) => `${k}=${v}`).join('&');
-      link.setAttribute('href', finalQuery ? `${baseUrl}?${finalQuery}` : baseUrl);
-    });
+    } catch (e) {
+      // nunca trava o site se houver erro na leitura de UTMs
+    }
   }
 
   syncTrackingParamsOnCheckoutLinks();
