@@ -817,17 +817,17 @@
     </div>
   </footer>
 
-  <!-- Popup de Recall / Upgrade com Desconto no Plano Básico -->
+  <!-- Popup de Recall / Saída de Alta Conversão -->
   <div class="modal-backdrop" id="recall-modal" hidden>
     <div class="modal-dialog recall-dialog" role="dialog" aria-modal="true" aria-labelledby="recall-title">
       <button type="button" class="modal-close" id="recall-close" aria-label="Fechar janela">×</button>
 
-      <span class="eyebrow eyebrow-warn">OFERTA ÚNICA DE UPGRADE · ECONOMIZE R$ 5,00</span>
+      <span class="recall-badge-flash">🔥 CONDIÇÃO RELÂMPAGO DE SAÍDA</span>
 
-      <h3 id="recall-title">Espere! Leve o Plano Completo com desconto exclusivo antes de finalizar</h3>
+      <h3 id="recall-title"><span class="recall-highlight">Espere!</span> Liberamos um desconto exclusivo antes de você ir:</h3>
 
       <p class="recall-desc">
-        Em vez de levar apenas 70 fichas com <strong>acesso por apenas 1 mês</strong> no Plano Básico, desbloqueie todas as <strong>160 Fichas Visuais (12 Módulos)</strong>, os <strong>3 Bônus de Bancada</strong> e <strong>Acesso Vitalício</strong> com desconto imediato:
+        Leve o Kit Completo com as 160 Fichas Visuais e todos os 3 bônus inclusos pelo valor mínimo histórico.
       </p>
 
       <div class="recall-price-box">
@@ -836,16 +836,23 @@
           <small>Por apenas</small>
           <strong>R$ 20,90</strong>
         </div>
-        <span class="recall-save">Economia de R$ 5,00 nesta tela</span>
+        <span class="recall-subprice">pagamento único, sem mensalidades</span>
+      </div>
+
+      <div class="recall-timer-box" role="status" aria-live="polite">
+        <span>⚠️ Esta oferta expira em:</span>
+        <span class="recall-timer-value" id="recall-countdown">05:59</span>
       </div>
 
       <div class="recall-actions">
         <a href="https://pay.cakto.com.br/39ftxf8?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}" class="btn btn-cta btn-full btn-lg" id="recall-accept-link">
-          SIM! Quero o Plano Completo por R$ 20,90
+          SIM! QUERO O KIT COMPLETO POR APENAS R$ 20,90
         </a>
 
+        <p class="recall-guarantee">✓ Acesso vitalício imediato • 7 dias de garantia</p>
+
         <a href="https://pay.cakto.com.br/mayh578?utm_source=FB&utm_campaign={{campaign.name}}|{{campaign.id}}&utm_medium={{adset.name}}|{{adset.id}}&utm_content={{ad.name}}|{{ad.id}}&utm_term={{placement}}" class="recall-decline-link" id="recall-decline-link">
-          Não, obrigado. Quero continuar apenas com o Plano Básico por R$ 10,90 (acesso de 1 mês)
+          Não, prefiro perder o desconto e pagar mais caro depois
         </a>
       </div>
     </div>
